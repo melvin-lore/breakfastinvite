@@ -51,7 +51,7 @@ ${[-10,0,10].map((sx,j)=>`<path d="M${sx} -20 q-4 -6 0 -12 q4 -6 0 -12" stroke="
 const lines=["No","Are you sure?","There will be pancakes","Coffee's on me","Look at their little faces","Okay, but the pancakes though","Last chance, I promise"];
 const el=document.getElementById('iz');let n=0;
 function ask(){const sad=n>0;el.innerHTML=`<div><svg viewBox="0 0 320 200" width="320" style="max-width:100%">${bear(70,95,C.a,{scarf:1,sad})}${bear(250,95,C.b,{flip:1,bow:1,d:2.3,sad})}${pancakes}</svg>
-<h1>Breakfast with me?</h1><p>Izzi · Saturday, 19 December · 10am</p>
+<h1>Breakfast this Saturday?</h1><p>Izzi · Saturday, 19 December · 10am</p>
 <div class="btns"><button id="yes">Yes</button><button id="no">${lines[n]}</button></div></div>`;
 const y=document.getElementById('yes'),no=document.getElementById('no');
 y.style.fontSize=(18+n*5)+'px';y.style.padding=`${10+n*3}px ${26+n*8}px`;
