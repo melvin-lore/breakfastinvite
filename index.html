@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Breakfast?</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.iz{font-family:'Fredoka',system-ui,sans-serif;background:#fff6ee;color:#5a3e2b;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box;position:relative;overflow:hidden}
+.iz h1{font-size:30px;font-weight:500;margin:6px 0 4px}
+.iz p{margin:0 0 16px;color:#8a6a55;font-size:17px}
+.btns{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}
+button,a.wa{font-family:inherit;border:none;border-radius:999px;cursor:pointer;transition:all .25s;text-decoration:none}
+#yes{background:#e8798f;color:#fff;font-size:18px;padding:10px 26px}
+#no{background:#efe2d6;color:#7a5a45;font-size:16px;padding:10px 22px}
+.card{display:inline-block;background:#fff;border-radius:14px;padding:12px 22px;margin:6px 0 14px;line-height:1.8}
+.heart{position:absolute;bottom:-24px;animation:up 4s linear forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@keyframes steam{0%{opacity:0;transform:translateY(0)}50%{opacity:.8}100%{opacity:0;transform:translateY(-12px)}}
+@keyframes pulse{50%{transform:scale(1.15)}}
+</style>
+</head>
+<body>
+<div class="iz" id="iz"></div>
+<script>
+// OPTIONAL: your WhatsApp number in international format, no + or spaces (e.g. '2547XXXXXXXX').
+// If set, the "yes" screen shows a button that lets her message you instantly.
+const PHONE = '254708028784';
+
+const C={a:['#d9a066','#f6e1c3'],b:['#a9a6bf','#ecebf4']};
+function bear(x,y,c,o={}){const[f,i]=c;const s=o.flip?-1:1;
+const eyes=o.closed?'<path d="M-17 -4 Q-13 0 -9 -4 M9 -4 Q13 0 17 -4" stroke="#3a2a20" stroke-width="2.2" fill="none" stroke-linecap="round"/>':'<circle cx="-13" cy="-4" r="3.6" fill="#3a2a20"/><circle cx="13" cy="-4" r="3.6" fill="#3a2a20"/>';
+const mouth=o.kiss?'<ellipse cx="9" cy="14" rx="2.4" ry="2" fill="#c45a6e"/>':o.sad?'<path d="M-4 17 Q0 13 4 17" stroke="#3a2a20" stroke-width="1.8" fill="none" stroke-linecap="round"/>':'<path d="M-4 13 Q0 17 4 13" stroke="#3a2a20" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
+const scarf=o.scarf?'<path d="M-30 28 Q0 42 30 28 L30 37 Q0 51 -30 37Z" fill="#7bb39b"/>':'';
+const bow=o.bow?'<g transform="translate(24 -38)"><path d="M0 0 L-11 -7 L-11 7Z M0 0 L11 -7 L11 7Z" fill="#e8798f"/><circle r="3.2" fill="#d4607a"/></g>':'';
+return `<g transform="translate(${x} ${y}) rotate(${o.r||0}) scale(${s} 1)"><g style="animation:bob ${o.d||2}s ease-in-out infinite">
+<circle cx="-28" cy="-30" r="13" fill="${f}"/><circle cx="-28" cy="-30" r="7" fill="${i}"/><circle cx="28" cy="-30" r="13" fill="${f}"/><circle cx="28" cy="-30" r="7" fill="${i}"/>
+<ellipse cx="0" cy="58" rx="34" ry="30" fill="${f}"/><ellipse cx="0" cy="64" rx="20" ry="17" fill="${i}"/>${scarf}
+<circle cx="0" cy="0" r="38" fill="${f}"/><ellipse cx="0" cy="12" rx="15" ry="11" fill="${i}"/>${eyes}
+<ellipse cx="0" cy="6" rx="5" ry="3.5" fill="#3a2a20"/>${mouth}
+<circle cx="-23" cy="9" r="5" fill="#f4a7b9" opacity=".75"/><circle cx="23" cy="9" r="5" fill="#f4a7b9" opacity=".75"/>${bow}</g></g>`}
+const pancakes=`<g transform="translate(160 150)"><ellipse cx="0" cy="22" rx="48" ry="10" fill="#fff" stroke="#e6d6c8"/>
+${[14,6,-2].map(k=>`<ellipse cx="0" cy="${k}" rx="34" ry="9" fill="#e9b872" stroke="#c98f45"/>`).join('')}
+<rect x="-7" y="-14" width="14" height="8" rx="2" fill="#fbe7a1"/>
+${[-10,0,10].map((sx,j)=>`<path d="M${sx} -20 q-4 -6 0 -12 q4 -6 0 -12" stroke="#d9c3b0" stroke-width="2" fill="none" stroke-linecap="round" style="animation:steam 2.4s ${j*.6}s infinite"/>`).join('')}</g>`;
+const heart=(s,col)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.5 12 21 12 21z" fill="${col}"/></svg>`;
+const lines=["No","Are you sure?","There will be pancakes","Coffee's on me","Look at their little faces","Okay, but the pancakes though","Last chance, I promise"];
+const el=document.getElementById('iz');let n=0;
+function ask(){const sad=n>0;el.innerHTML=`<div><svg viewBox="0 0 320 200" width="320" style="max-width:100%">${bear(70,95,C.a,{scarf:1,sad})}${bear(250,95,C.b,{flip:1,bow:1,d:2.3,sad})}${pancakes}</svg>
+<h1>Breakfast with me?</h1><p>Izzi · Saturday, 19 December · 10am</p>
+<div class="btns"><button id="yes">Yes</button><button id="no">${lines[n]}</button></div></div>`;
+const y=document.getElementById('yes'),no=document.getElementById('no');
+y.style.fontSize=(18+n*5)+'px';y.style.padding=`${10+n*3}px ${26+n*8}px`;
+y.onclick=yay;no.onclick=()=>{n=Math.min(n+1,lines.length-1);ask()}}
+function yay(){const wa=PHONE?`<div><a class="wa" style="display:inline-block;background:#7bb39b;color:#fff;padding:10px 22px" href="https://wa.me/${PHONE}?text=${encodeURIComponent("Yes! Breakfast at Izzi, Saturday 19 Dec at 10am. See you there")}">Tell him you're in</a></div>`:'';
+el.innerHTML=`<div><svg viewBox="0 0 320 200" width="320" style="max-width:100%"><g transform="translate(160 34)"><g style="animation:pulse 1.2s ease-in-out infinite;transform-origin:0 0"><path transform="translate(-14 -14) scale(1.2)" d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.5 12 21 12 21z" fill="#e8798f"/></g></g>
+${bear(124,98,C.a,{scarf:1,closed:1,kiss:1,r:9})}${bear(196,98,C.b,{flip:1,bow:1,closed:1,r:-9,d:2.3})}</svg>
+<h1>Yay, see you there!</h1><div class="card">Izzi<br>Saturday, 19 December<br>10:00 am</div>
+<p>Pancakes are officially happening.</p>${wa}</div>`;
+let t=0;const iv=setInterval(()=>{const h=document.createElement('span');h.className='heart';h.style.left=Math.random()*95+'%';h.innerHTML=heart(14+Math.random()*16,Math.random()<.5?'#e8798f':'#f4a7b9');el.appendChild(h);setTimeout(()=>h.remove(),4000);if(++t>30)clearInterval(iv)},120)}
+ask();
+</script>
+</body>
+</html>
