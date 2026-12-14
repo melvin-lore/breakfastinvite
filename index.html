@@ -51,15 +51,15 @@ ${[-10,0,10].map((sx,j)=>`<path d="M${sx} -20 q-4 -6 0 -12 q4 -6 0 -12" stroke="
 const lines=["No","Are you sure?","There will be pancakes","Coffee's on me","Look at their little faces","Okay, but the pancakes though","Last chance, I promise"];
 const el=document.getElementById('iz');let n=0;
 function ask(){const sad=n>0;el.innerHTML=`<div><svg viewBox="0 0 320 200" width="320" style="max-width:100%">${bear(70,95,C.a,{scarf:1,sad})}${bear(250,95,C.b,{flip:1,bow:1,d:2.3,sad})}${pancakes}</svg>
-<h1>Breakfast this Saturday?</h1><p>Izzi · Saturday, 19 December · 10am</p>
+<h1>Breakfast this Saturday?</h1><p>Daar by Izzi · Saturday, 19 December · 10am</p>
 <div class="btns"><button id="yes">Yes</button><button id="no">${lines[n]}</button></div></div>`;
 const y=document.getElementById('yes'),no=document.getElementById('no');
 y.style.fontSize=(18+n*5)+'px';y.style.padding=`${10+n*3}px ${26+n*8}px`;
 y.onclick=yay;no.onclick=()=>{n=Math.min(n+1,lines.length-1);ask()}}
-function yay(){const wa=PHONE?`<div><a class="wa" style="display:inline-block;background:#7bb39b;color:#fff;padding:10px 22px" href="https://wa.me/${PHONE}?text=${encodeURIComponent("Yes! Breakfast at Izzi, Saturday 19 Dec at 10am. See you there")}">Let him know you're in</a></div>`:'';
+function yay(){const wa=PHONE?`<div><a class="wa" style="display:inline-block;background:#7bb39b;color:#fff;padding:10px 22px" href="https://wa.me/${PHONE}?text=${encodeURIComponent("Yes! Breakfast at Daar by Izzi, Saturday 19 Dec at 10am. See you there")}">Let him know you're in</a></div>`:'';
 const spark=`<g transform="translate(160 104)" stroke="#f2c14e" stroke-width="3" stroke-linecap="round" style="animation:blink .7s infinite"><path d="M0 -6 V-16"/><path d="M-8 -3 L-15 -10"/><path d="M8 -3 L15 -10"/></g>`;
 el.innerHTML=`<div><svg viewBox="0 0 320 200" width="320" style="max-width:100%">${bear(105,95,C.a,{scarf:1,happy:1,mug:1,hop:1})}${bear(215,95,C.b,{flip:1,bow:1,happy:1,mug:1,hop:1,delay:.35})}${spark}</svg>
-<h1>Yay, breakfast is on!</h1><div class="card">Izzi<br>Saturday, 19 December<br>10:00 am</div>
+<h1>Yay, breakfast is on!</h1><div class="card">Daar by Izzi<br>Saturday, 19 December<br>10:00 am</div>
 <p>The bears are thrilled. See you there!</p>${wa}</div>`;
 const cols=['#e8798f','#7bb39b','#f2c14e','#6fa8dc','#d9a066'];
 for(let k=0;k<90;k++){setTimeout(()=>{const c=document.createElement('span');c.className='confetti';c.style.left=Math.random()*100+'%';c.style.background=cols[k%cols.length];const d=2.5+Math.random()*2;c.style.animationDuration=d+'s';el.appendChild(c);setTimeout(()=>c.remove(),d*1000)},k*25)}}
